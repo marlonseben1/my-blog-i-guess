@@ -1,0 +1,46 @@
+---
+import '../styles/global.css';
+
+const { title, description = 'A cozy corner for thinking out loud.' } =
+  Astro.props;
+const fullTitle = title ? `${title} · my blog i guess` : 'my blog i guess';
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <title>{fullTitle}</title>
+    <script is:inline>
+      (function () {
+        var t = null;
+        try { t = localStorage.getItem('theme'); } catch (e) {}
+        if (t !== 'light' && t !== 'dark') {
+          t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.dataset.theme = t;
+      })();
+    </script>
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="site">
+        <a class="brand" href="/">my blog i guess</a>
+        <nav>
+          <a href="/">thoughts</a>
+          <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch between light and dark theme"></button>
+        </nav>
+      </header>
+      <main><slot /></main>
+      <footer class="site">:)</footer>
+    </div>
+    <script is:inline>
+      document.getElementById('theme-toggle').addEventListener('click', function () {
+        var next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+        document.documentElement.dataset.theme = next;
+        try { localStorage.setItem('theme', next); } catch (e) {}
+      });
+    </script>
+  </body>
+</html>
